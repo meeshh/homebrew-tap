@@ -3,6 +3,7 @@
 Homebrew casks for [purr](https://github.com/meeshh/purr), a small, fast GPU terminal for macOS.
 
 ```sh
+brew trust --cask meeshh/tap/purr   # Homebrew 7 loads casks from other taps only once trusted
 brew install --cask meeshh/tap/purr
 ```
 
