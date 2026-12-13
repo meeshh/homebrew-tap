@@ -12,15 +12,15 @@ cask "purr" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :big_sur"
+  # macOS 11 (Big Sur), purr's minimum, is also the oldest release Homebrew runs on.
+  depends_on :macos
 
   app "purr.app"
   binary "#{appdir}/purr.app/Contents/MacOS/purr"
 
   # This build is signed ad hoc, not notarized.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/purr.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/purr.app"]
   end
 
   uninstall quit: "dev.purr.terminal"
