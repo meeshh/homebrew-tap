@@ -1,6 +1,6 @@
 cask "purr" do
-  version "0.1.3"
-  sha256 "39aadd780732d690784867197755e47895899835fb511c6af56d34fa9eb06300"
+  version "0.1.4"
+  sha256 "d5172ec6610c860df3aaa22450325ad2dedbb4ebaf7aba3e6e62809eb901ea7f"
 
   url "https://github.com/meeshh/purr/releases/download/v#{version}/purr-#{version}-macos-universal.zip"
   name "purr"
