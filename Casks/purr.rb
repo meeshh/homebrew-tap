@@ -1,6 +1,6 @@
 cask "purr" do
-  version "0.1.9"
-  sha256 "9ec15b9b570ae4202f1ff8a5d15b5d1db2ad2dbe95ba67d085656738978a6203"
+  version "0.1.10"
+  sha256 "e36a865b7a0c59e294bd591ba971e95bc394ef1c046fa0ec09290ae475796af0"
 
   url "https://github.com/meeshh/purr/releases/download/v#{version}/purr-#{version}-macos-universal.zip"
   name "purr"
@@ -14,6 +14,9 @@ cask "purr" do
 
   # macOS 11 (Big Sur), purr's minimum, is also the oldest release Homebrew runs on.
   depends_on :macos
+
+  # purr updates itself, so Homebrew needn't upgrade it.
+  auto_updates true
 
   app "purr.app"
   binary "#{appdir}/purr.app/Contents/MacOS/purr"
